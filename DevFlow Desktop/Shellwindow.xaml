@@ -1,12 +1,43 @@
 ﻿<Window x:Class="DevFlow_Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DevFlow_Desktop"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" Height="450" Width="800"
+        WindowStyle="None"
+        WindowState="Maximized"
+        AllowsTransparency="False"
+        ResizeMode="NoResize"
+        Background="#FF2D2D30">
+    <Border CornerRadius="8" Background="Transparent" BorderBrush="#FF007ACC" BorderThickness="1">
+        <Grid>
+            <!-- Custom Title Bar -->
+            <Grid Height="32" Background="Transparent" VerticalAlignment="Top" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
 
-    </Grid>
+                <Image Source ="pack://application:,,,/Assets/LogoDevFlow.png                        " HorizontalAlignment="Left" Height="24" VerticalAlignment="Center" Width="25" Margin="3,0,0,0"/>
+
+                <TextBlock Text="DevFlow" VerticalAlignment="Center" Margin="40,0,0,0" FontWeight="Bold">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="#FFFFB800" Offset="0.0"/>
+                            <GradientStop Color="#FFFF4D35" Offset="0.28"/>
+                            <GradientStop Color="#FFFF008C" Offset="0.55"/>
+                            <GradientStop Color="#FFB000FF" Offset="0.78"/>
+                            <GradientStop Color="#FF7800FF" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                    
+                </TextBlock>
+                <Button Content="X"
+                        Width="32" Height="32"
+                        HorizontalAlignment="Right"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="Bold"
+                        Click="CloseButton_Click"
+                        Cursor="Hand"/>
+            </Grid>
+            <!-- Main Content -->
+            <ContentControl x:Name="LoginContent" Grid.ColumnSpan="8" Margin="0,32,0,0"/>
+        </Grid>
+    </Border>
 </Window>

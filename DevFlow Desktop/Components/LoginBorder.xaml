@@ -1,0 +1,162 @@
+﻿<UserControl x:Class="DevFlow_Desktop.Components.LoginBorder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:components="clr-namespace:DevFlow_Desktop.Components"
+             mc:Ignorable="d"
+             Width="478"
+             Height="676"
+             d:DesignWidth="478"
+             d:DesignHeight="676">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#24D8E2"/>
+        <SolidColorBrush x:Key="Muted" Color="#8B98A7"/>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#E7EDF2"/>
+            <Setter Property="Background" Value="#080B0E"/>
+            <Setter Property="BorderBrush" Value="#263039"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#24D8E2"/>
+            <Setter Property="IsReadOnly" Value="False"/>
+            <Setter Property="IsEnabled" Value="True"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="11">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                  Padding="{TemplateBinding Padding}"
+                                  Focusable="False"
+                                  VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#061013"/>
+            <Setter Property="Background" Value="#24D8E2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="11">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="0,-41,-105,0" >
+        <Border
+                 Width="454"
+        Height="634"
+        Padding="36"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Center"
+        Background="#0C1014"
+        BorderBrush="#1B3037"
+        BorderThickness="1"
+        CornerRadius="23">
+
+            <StackPanel>
+                <TextBlock Text="●  WORKSPACE ACCESS"
+                           Foreground="#55DDE5"
+                           FontSize="10"
+                           FontWeight="Bold"
+                           Margin="0,4,0,22"/>
+
+                <TextBlock Text="Welcome back"
+                           Foreground="#F4F6F8"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8"/>
+
+                <TextBlock Text="Sign in to continue building with your team."
+                           Foreground="{StaticResource Muted}"
+                           FontSize="12"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,32"/>
+
+                <TextBlock Text="Email address"
+                           Foreground="#D9E0E7"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,10"/>
+
+                <TextBox x:Name="EmailTextBox"
+                         Style="{StaticResource InputStyle}"
+                         ToolTip="you@company.com"
+                         Margin="0,0,0,20"/>
+
+                <TextBlock Text="Password"
+                           Foreground="#D9E0E7"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,10"/>
+
+                <Border Background="#080B0E"
+                        BorderBrush="#263039"
+                        BorderThickness="1"
+                        CornerRadius="11"
+                        Height="46"
+                        Margin="0,0,0,18">
+                    <PasswordBox x:Name="PasswordInput"
+                                 Padding="14,12"
+                                 Background="Transparent"
+                                 Foreground="#E7EDF2"
+                                 BorderThickness="0"
+                                 VerticalContentAlignment="Center"/>
+                </Border>
+
+                <CheckBox Content="Keep me signed in"
+                          Foreground="{StaticResource Muted}"
+                          FontSize="11"
+                          Margin="0,0,0,24"/>
+
+                <Button Content="Sign in to DevFlow   →"
+                        Style="{StaticResource ActionButton}"
+                        Click="SignIn_Click"/>
+
+                <TextBlock Text="New to DevFlow?"
+                           Foreground="{StaticResource Muted}"
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Margin="0,22,0,18"/>
+
+                <Button Content="Create your workspace"
+                        Height="46"
+                        Background="#111519"
+                        Foreground="#D9E0E7"
+                        BorderBrush="#293139"
+                        BorderThickness="1"
+                        Cursor="Hand" Click="Button_Click"/>
+
+                <TextBlock Text="◇   Protected with enterprise-grade security"
+                           Foreground="#72808D"
+                           FontSize="9"
+                           HorizontalAlignment="Center"
+                           Margin="0,26,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
