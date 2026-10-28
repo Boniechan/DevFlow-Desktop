@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using DevFlow_Desktop.Views;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -17,6 +18,26 @@ namespace DevFlow_Desktop
         public MainWindow()
         {
             InitializeComponent();
+            LoginContent.Content = new Views.LoginView();
+        }
+        public void NavigateTo(UserControl view)
+        {
+            LoginContent.Content = view;
+            DashboardView dashboardView = new DashboardView();
+        }
+
+
+        // Enable window drag on custom title bar
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState == MouseButtonState.Pressed)
+                DragMove();
+        }
+
+        // Close button handler
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }
