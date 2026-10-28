@@ -50,9 +50,9 @@ The solution structure has been created. Implementation is ongoing.
 Planned development milestones:
 
 -   [x] Create the initial Visual Studio solution and project structure
--   [ ] Configure project references and dependency injection
--   [ ] Build the main WPF application shell and sidebar navigation
--   [ ] Establish shared UI resources and styling
+-   [x] Configure project references and dependency injection
+-   [x] Build the main WPF application shell and sidebar navigation
+-   [x] Establish shared UI resources and styling
 -   [ ] Configure Supabase client access
 -   [ ] Implement authentication and session handling
 -   [ ] Implement project creation, viewing, editing, and archiving
@@ -158,8 +158,3 @@ Features should be considered unfinished until implemented and tested.
 
 Contributions, feedback, and suggestions are welcome as the project
 evolves.
-
-## License
-
-No license has been specified yet. Add a `LICENSE` file before
-distributing or accepting external contributions under defined terms.
