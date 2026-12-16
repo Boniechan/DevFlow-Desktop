@@ -1,0 +1,155 @@
+<UserControl x:Class="DevFlow_Desktop.Components.SidebarBorder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="216">
+    <Border Background="{StaticResource SidebarBgBrush}"
+            BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,1,0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Logo -->
+            <Border Grid.Row="0" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="22,0,0,0">
+                    <Border Width="22" Height="22" CornerRadius="6" VerticalAlignment="Center">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#7C3AED" Offset="0"/>
+                                <GradientStop Color="#22D3EE" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="D" Foreground="White" FontWeight="Bold" FontSize="13"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Margin="12,0,0,0" FontSize="16" FontWeight="Bold" VerticalAlignment="Center">
+                        <Run Text="dev" Foreground="White"/><Run Text="Flow" Foreground="{StaticResource CyanBrush}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Workspace switcher -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Margin="12,14,12,0" Padding="10,10"
+                    CornerRadius="10" Cursor="Hand" MouseLeftButtonUp="WorkspaceSwitcher_Click">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="26" Height="26" CornerRadius="7" Background="{StaticResource CyanBrush}">
+                        <TextBlock Text="NS" FontSize="9" FontWeight="Bold" Foreground="#04222A"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Northstar" FontSize="11" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock Text="Product workspace" FontSize="9" Foreground="{StaticResource TextFaintBrush}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="&#xE70D;" FontFamily="{StaticResource IconFont}"
+                               FontSize="9" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Grid.Row="2" Text="WORKSPACE" Style="{StaticResource Caption}" Margin="24,26,0,10"/>
+
+            <!-- Navigation. The control's Name is sent in NavigationRequested -->
+            <StackPanel Grid.Row="3" Margin="12,0">
+                <RadioButton x:Name="Dashboard" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xF0E2;" IsChecked="True" Checked="Nav_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Dashboard" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="Workspace overview" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton x:Name="Projects" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xE8B7;" Checked="Nav_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Projects" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="Browse and manage projects" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton x:Name="MyTasks" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xE73A;" Checked="Nav_Checked">
+                    <StackPanel>
+                        <TextBlock Text="My Tasks" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="Your assigned tasks" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton x:Name="Board" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xE8A9;" Checked="Nav_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Board" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="Kanban workflow" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton x:Name="Team" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xE716;" Checked="Nav_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Team" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="Members and assignments" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton x:Name="Notifications" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                             Tag="&#xEA8F;" Checked="Nav_Checked">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Notifications" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="Updates and mentions" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="18" Height="18" CornerRadius="9"
+                                Background="{StaticResource CyanBrush}" VerticalAlignment="Center">
+                            <TextBlock x:Name="NotificationBadge" Text="4" FontSize="9" FontWeight="Bold" Foreground="#04222A"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </RadioButton>
+            </StackPanel>
+
+            <!-- Bottom: settings + user -->
+            <Border Grid.Row="4" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="12,14,12,14">
+                <StackPanel>
+                    <RadioButton x:Name="Settings" GroupName="SidebarNav" Style="{StaticResource NavItem}"
+                                 Tag="&#xE713;" Checked="Nav_Checked">
+                        <StackPanel>
+                            <TextBlock Text="Settings" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="Profile and preferences" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <Border Style="{StaticResource Card}" CornerRadius="10" Padding="10" Margin="0,4,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="26" Height="26" CornerRadius="13" Background="#134E5A">
+                                <TextBlock Text="MR" FontSize="9" FontWeight="Bold" Foreground="#5EEAD4"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="UserNameText" Text="Morgan Reed" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
+                                <TextBlock x:Name="UserEmailText" Text="morgan@devflow.io" FontSize="9" Foreground="{StaticResource TextFaintBrush}"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="&#xE712;" FontFamily="{StaticResource IconFont}"
+                                       FontSize="12" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

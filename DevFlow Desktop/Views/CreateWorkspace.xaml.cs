@@ -141,8 +141,7 @@ namespace DevFlow_Desktop.Views
                 return;
             }
 
-            // TODO: go to step 2, e.g.
-            // if (Window.GetWindow(this) is MainWindow mw) mw.NavigateTo(new CreateWorkspaceStep2());
+            
             MessageBox.Show("Step 1 complete!");
         }
     }

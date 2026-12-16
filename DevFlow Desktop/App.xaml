@@ -4,6 +4,12 @@
              xmlns:local="clr-namespace:DevFlow_Desktop"
              StartupUri="Shellwindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <local:StatusToColorConverter x:Key="StatusToColorConverter"/>
+            <local:ProgressToWidthConverter x:Key="ProgressToWidthConverter"/>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

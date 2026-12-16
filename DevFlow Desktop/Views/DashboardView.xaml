@@ -1,17 +1,80 @@
-﻿<UserControl x:Class="DevFlow_Desktop.Views.DashboardView"
+<UserControl x:Class="DevFlow_Desktop.Views.DashboardView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:DevFlow_Desktop.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             xmlns:c="clr-namespace:DevFlow_Desktop.Components"
+             Background="{StaticResource AppBgBrush}"
+             FontFamily="Inter, Segoe UI">
     <Grid>
-        <Grid.Background>
-            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <GradientStop Color="White" Offset="0.347"/>
-                <GradientStop Color="Black" Offset="1"/>
-            </LinearGradientBrush>
-        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <c:SidebarBorder x:Name="Sidebar" Grid.Column="0" NavigationRequested="Sidebar_NavigationRequested"/>
+
+        <!-- Main area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <c:TopBarBorder Grid.Row="0" CreateTaskClicked="CreateTask_Click" Loaded="TopBarBorder_Loaded"/>
+
+            <ScrollViewer x:Name="DashboardScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+
+                    <!-- ===== Dashboard page ===== -->
+                    <StackPanel x:Name="DashboardPanel" MaxWidth="1216" Margin="32,40,32,40">
+
+                        <c:GreetingHeader UserName="Morgan" WorkspaceName="Northstar"/>
+
+                        <!-- Stat cards -->
+                        <UniformGrid Columns="4" Margin="-8,28,-8,0">
+                            <c:StatCard Margin="8" Title="Active projects" Value="12" Caption="+2 this month"
+                                        Glyph="&#xE8B7;" Accent="{StaticResource CyanBrush}"
+                                        CaptionBrush="{StaticResource GreenBrush}"/>
+                            <c:StatCard Margin="8" Title="My tasks" Value="24" Caption="8 due this week"
+                                        Glyph="&#xE73A;" Accent="{StaticResource PurpleBrush}"
+                                        CaptionBrush="{StaticResource GreenBrush}"/>
+                            <c:StatCard Margin="8" Title="Completed" Value="86" Caption="+14 this week"
+                                        Glyph="&#xE930;" Accent="{StaticResource GreenBrush}"
+                                        CaptionBrush="{StaticResource GreenBrush}"/>
+                            <c:StatCard Margin="8" Title="Overdue" Value="3" Caption="Needs attention"
+                                        Glyph="&#xE7BA;" Accent="{StaticResource OrangeBrush}"
+                                        CaptionBrush="{StaticResource RedBrush}"/>
+                        </UniformGrid>
+
+                        <!-- Tasks + deadlines -->
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+                            <c:MyTasksBorder x:Name="TasksCard" Grid.Column="0" ViewAllClicked="ViewAllTasks_Click"/>
+                            <c:UpcomingDeadlinesBorder x:Name="DeadlinesCard" Grid.Column="2"/>
+                        </Grid>
+
+                        <!-- Recent projects -->
+                        <c:RecentProjectsBorder x:Name="ProjectsCard" Margin="0,24,0,0"/>
+                        <c:RecentActivityBorder x:Name="ActivityCard" Margin="0,24,0,0"/>
+                    </StackPanel>
+
+                    <!-- ===== Board (Kanban) page ===== -->
+                    <StackPanel x:Name="BoardPanel" MaxWidth="1216" Margin="32,40,32,40" Visibility="Collapsed">
+                        <TextBlock Text="Board" FontSize="30" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Kanban workflow across every project." FontSize="11"
+                                   Foreground="{StaticResource TextMutedBrush}" Margin="0,10,0,20"/>
+                        <c:KanbanBorder x:Name="KanbanCard" Margin="-8,0"/>
+                    </StackPanel>
+                    
+                </Grid>
+            </ScrollViewer>
+            <ContentControl x:Name="PageHost" Grid.Row="1" Visibility="Collapsed"/>
+        </Grid>
+    <c:CreateTaskDialog x:Name="CreateTaskPopup" Grid.ColumnSpan="2" Visibility="Collapsed"
+                    TaskCreated="CreateTaskPopup_TaskCreated"/>
     </Grid>
 </UserControl>

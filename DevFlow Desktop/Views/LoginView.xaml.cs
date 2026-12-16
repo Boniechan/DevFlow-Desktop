@@ -24,5 +24,10 @@ namespace DevFlow_Desktop.Views
         {
             InitializeComponent();
         }
+
+        private void LoginBorder_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

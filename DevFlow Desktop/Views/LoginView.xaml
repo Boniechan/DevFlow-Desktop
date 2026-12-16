@@ -32,7 +32,7 @@
                   VerticalAlignment="Center"
                   Margin="20">
 
-                <components:LoginBorder/>
+                <components:LoginBorder Loaded="LoginBorder_Loaded"/>
             </Grid>
 
 
