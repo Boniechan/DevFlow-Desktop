@@ -1,17 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace DevFlow_Desktop.Views
 {
@@ -20,9 +9,31 @@ namespace DevFlow_Desktop.Views
     /// </summary>
     public partial class ProjectDetailsView : UserControl
     {
+        private readonly ProjectItemViewModel _project;
+
+        public event Action BackToProjectsRequested;
+        public event Action<ProjectItemViewModel> EditProjectRequested;
+
         public ProjectDetailsView()
+            : this(new ProjectItemViewModel())
+        {
+        }
+
+        public ProjectDetailsView(ProjectItemViewModel project)
         {
             InitializeComponent();
+            _project = project;
+            DataContext = project;
+        }
+
+        private void BackToProjects_Click(object sender, RoutedEventArgs e)
+        {
+            BackToProjectsRequested?.Invoke();
+        }
+
+        private void EditProject_Click(object sender, RoutedEventArgs e)
+        {
+            EditProjectRequested?.Invoke(_project);
         }
     }
 }

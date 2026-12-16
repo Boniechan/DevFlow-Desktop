@@ -217,10 +217,13 @@
             <ColumnDefinition Width="1.1*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ==================== LEFT PANEL ==================== -->
+        
         <Grid Grid.Column="0">
+            <Grid.Background>
+                <ImageBrush ImageSource="/Assets/LoginBackground.jpg"/>
+            </Grid.Background>
 
-            <!-- Decorative vertical bars (right edge of the left panel) -->
+            
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -236,9 +239,9 @@
                 <Rectangle Style="{StaticResource DecoBar}" Canvas.Left="0"   Canvas.Top="200" Width="50" Height="408"/>
                 <Rectangle Style="{StaticResource DecoBar}" Canvas.Left="146" Canvas.Top="560" Width="50" Height="300"/>
             </Canvas>
-            <!-- Logo -->
+            
 
-            <!-- Hero copy -->
+           
             <StackPanel Grid.Row="1" Margin="68,0,0,0" VerticalAlignment="Center">
 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,26">
@@ -261,7 +264,7 @@
                            Margin="0,22,0,0" MaxWidth="420" TextWrapping="Wrap"
                            FontSize="14" LineHeight="25" Foreground="{StaticResource MutedBrush}"/>
 
-                <!-- Feature list -->
+                
                 <StackPanel Margin="0,30,0,0">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,13">
                         <Grid Width="15" Height="15">
@@ -296,7 +299,7 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- Testimonial -->
+            
             <Border Grid.Row="2" Margin="68,0,0,64" HorizontalAlignment="Left" Width="388"
                     Padding="20,22" CornerRadius="14"
                     Background="#0A0D11" BorderBrush="#1B2129" BorderThickness="1">
@@ -310,10 +313,10 @@
             <Image HorizontalAlignment="Left" Height="86" Margin="68,10,0,0" Grid.RowSpan="2" VerticalAlignment="Top" Width="94" Source="/Assets/LogoDevFlow.png"/>
         </Grid>
 
-        <!-- ==================== RIGHT PANEL ==================== -->
+        
         <Grid Grid.Column="1">
 
-            <!-- Back to sign in -->
+            
             <Button x:Name="BackButton" Style="{StaticResource GhostButton}"
                     HorizontalAlignment="Right" VerticalAlignment="Top"
                     Margin="0,40,42,0" Click="BackToSignIn_Click">
@@ -325,7 +328,7 @@
                 </StackPanel>
             </Button>
 
-            <!-- Form -->
+            
             <StackPanel Width="446" VerticalAlignment="Center" HorizontalAlignment="Center">
 
                 <TextBlock Text="STEP 1 OF 2" FontSize="10" FontWeight="Bold"
@@ -334,7 +337,7 @@
                 <TextBlock Text="Start your free workspace. No credit card required."
                            FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,32"/>
 
-                <!-- Names -->
+                
                 <Grid Margin="0,0,0,24">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -399,7 +402,7 @@
                     </Grid>
                 </Border>
 
-                <!-- Strength meter -->
+                
                 <Grid Margin="0,14,0,0">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                         <Border x:Name="Strength1" Width="36" Height="2" Background="#2A3038" Margin="0,0,4,0"/>

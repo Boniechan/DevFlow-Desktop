@@ -1,0 +1,132 @@
+<UserControl x:Class="DevFlow_Desktop.Components.MyTasksBorder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="22,20">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="My tasks" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Your priorities across every project." Style="{StaticResource SectionSub}"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Click="ViewAll_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="View all"/>
+                            <TextBlock Text="&#xE72A;" FontFamily="{StaticResource IconFont}" FontSize="9" Margin="8,1,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Filter tabs (Tag = status filter) -->
+            <Border Grid.Row="1" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="16,12">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="TabAll" Tag="All" GroupName="TaskTabs" Style="{StaticResource TabPill}" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="All" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Border Background="#121A22" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
+                                <TextBlock x:Name="AllCount" Text="0" FontSize="9"/>
+                            </Border>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Tag="To Do" GroupName="TaskTabs" Style="{StaticResource TabPill}" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="To Do" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Border Background="#121A22" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
+                                <TextBlock x:Name="TodoCount" Text="0" FontSize="9"/>
+                            </Border>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Tag="In Progress" GroupName="TaskTabs" Style="{StaticResource TabPill}" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="In Progress" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Border Background="#121A22" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
+                                <TextBlock x:Name="ProgressCount" Text="0" FontSize="9"/>
+                            </Border>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Tag="Completed" GroupName="TaskTabs" Style="{StaticResource TabPill}" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Completed" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Border Background="#121A22" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
+                                <TextBlock x:Name="DoneCount" Text="0" FontSize="9"/>
+                            </Border>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+
+            <!-- Column headers -->
+            <Border Grid.Row="2" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="22,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="TASK" Style="{StaticResource Caption}"/>
+                    <TextBlock Grid.Column="1" Text="PRIORITY" Style="{StaticResource Caption}"/>
+                    <TextBlock Grid.Column="2" Text="STATUS" Style="{StaticResource Caption}"/>
+                    <TextBlock Grid.Column="3" Text="DUE" Style="{StaticResource Caption}"/>
+                </Grid>
+            </Border>
+
+            <!-- Rows -->
+            <ItemsControl x:Name="TaskList" Grid.Row="3">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{StaticResource RowDividerBrush}" BorderThickness="0,0,0,1"
+                                Padding="22,16" Background="Transparent">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="13" Height="13" Stroke="{StaticResource TextFaintBrush}"
+                                             StrokeThickness="1.3" VerticalAlignment="Center"/>
+                                    <StackPanel Margin="14,0,0,0">
+                                        <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="SemiBold" Foreground="White"/>
+                                        <TextBlock Text="{Binding Project}" FontSize="9" Foreground="{StaticResource TextFaintBrush}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <ContentControl Grid.Column="1" Content="{Binding Priority}"
+                                                ContentTemplate="{StaticResource PriorityPill}" VerticalAlignment="Center"/>
+                                <ContentControl Grid.Column="2" Content="{Binding Status}"
+                                                ContentTemplate="{StaticResource StatusText}" VerticalAlignment="Center"/>
+
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="Alert" Text="&#xE7BA;" FontFamily="{StaticResource IconFont}" FontSize="10"
+                                               Foreground="{StaticResource OrangeBrush}" Margin="0,0,5,0"
+                                               VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    <TextBlock x:Name="DueText" Text="{Binding Due}" FontSize="10"
+                                               Foreground="{StaticResource TextMutedBrush}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                <Setter TargetName="Alert" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="DueText" Property="Foreground" Value="{StaticResource OrangeBrush}"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </Border>
+</UserControl>
