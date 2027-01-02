@@ -35,5 +35,19 @@ namespace DevFlow_Desktop.Views
         {
             EditProjectRequested?.Invoke(_project);
         }
+
+        private void MoreActions_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.ContextMenu is ContextMenu menu)
+            {
+                menu.PlacementTarget = button;
+                menu.IsOpen = true;
+            }
+        }
+
+        private void CopyProjectId_Click(object sender, RoutedEventArgs e)
+        {
+            Clipboard.SetText(_project.ProjectId ?? string.Empty);
+        }
     }
 }

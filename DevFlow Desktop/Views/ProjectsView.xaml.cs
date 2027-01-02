@@ -105,7 +105,7 @@ namespace DevFlow_Desktop.Views
 
         private void CreateProject_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Create Project dialog will open here.", "Create Project");
+            CreateProjectRequested?.Invoke();
         }
 
         private void FilterButton_Click(object sender, RoutedEventArgs e)
@@ -190,8 +190,31 @@ namespace DevFlow_Desktop.Views
 
         }
 
+        private void ProjectSettings_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.DataContext is ProjectItemViewModel project)
+                ProjectSettingsRequested?.Invoke(project);
+        }
+
+        public void AddProject(ProjectItemViewModel project)
+        {
+            _projects.Add(project);
+        }
+
+        public void RemoveProject(ProjectItemViewModel project)
+        {
+            _projects.Remove(project);
+        }
+
+        public void RefreshProjects()
+        {
+            ProjectsList.Items.Refresh();
+        }
+
+        public event Action? CreateProjectRequested;
         public event Action<ProjectItemViewModel>? ViewProjectRequested;
         public event Action<ProjectItemViewModel>? EditProjectRequested;
+        public event Action<ProjectItemViewModel>? ProjectSettingsRequested;
     }
 
     public class ProjectItemViewModel
@@ -208,5 +231,6 @@ namespace DevFlow_Desktop.Views
         public string Category { get; set; } = "Web Development";
         public string Priority { get; set; } = "High";
         public DateTime StartDate { get; set; } = new DateTime(2026, 12, 1);
+        public ObservableCollection<string> Members { get; set; } = new ObservableCollection<string>();
     }
 }

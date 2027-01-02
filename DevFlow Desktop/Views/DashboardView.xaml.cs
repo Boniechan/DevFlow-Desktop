@@ -93,8 +93,10 @@ namespace DevFlow_Desktop.Views
             {
                 case "Projects":
                     _projectsView = new ProjectsView();
-                    _projectsView.ViewProjectRequested += ShowProjectDetails;
-                    _projectsView.EditProjectRequested += ShowProjectForm;
+_projectsView.CreateProjectRequested += ShowCreateProjectForm;
+_projectsView.ViewProjectRequested += ShowProjectDetails;
+_projectsView.EditProjectRequested += ShowProjectForm;
+_projectsView.ProjectSettingsRequested += ShowProjectSettings;
                     view = _projectsView;
                     break;
                 case "MyTasks": view = new IssuesView(); break;
@@ -151,7 +153,7 @@ namespace DevFlow_Desktop.Views
 
             ProjectDetailsView detailsView = new ProjectDetailsView(project);
             detailsView.BackToProjectsRequested += BackToProjects;
-            detailsView.EditProjectRequested += ShowProjectForm;
+            detailsView.EditProjectRequested += ShowProjectSettings;
 
             PageHost.Content = detailsView;
             PageHost.Visibility = Visibility.Visible;
@@ -173,7 +175,10 @@ namespace DevFlow_Desktop.Views
 
         private void BackToProjects()
         {
+            _projectsView.RefreshProjects();
             PageHost.Content = _projectsView;
+            PageHost.Visibility = Visibility.Visible;
+            DashboardScroll.Visibility = Visibility.Collapsed;
         }
 
         private void ReturnToProjectDetails()
@@ -186,6 +191,50 @@ namespace DevFlow_Desktop.Views
         {
             _selectedProject = project;
             ShowProjectDetails(project);
+        }
+
+        private void ShowCreateProjectForm()
+        {
+            ProjectItemViewModel project = new ProjectItemViewModel
+            {
+                ProjectName = string.Empty,
+                Manager = string.Empty,
+                ProjectDescription = string.Empty,
+                Status = "In Progress",
+                DueDate = DateTime.Today
+            };
+
+            ProjectFormView formView = new ProjectFormView(project);
+            formView.CancelRequested += BackToProjects;
+            formView.SaveRequested += SaveNewProject;
+
+            PageHost.Content = formView;
+            PageHost.Visibility = Visibility.Visible;
+            DashboardScroll.Visibility = Visibility.Collapsed;
+        }
+
+        private void SaveNewProject(ProjectItemViewModel project)
+        {
+            _projectsView.AddProject(project);
+            BackToProjects();
+        }
+
+        private void ShowProjectSettings(ProjectItemViewModel project)
+        {
+            ProjectSettingsView settingsView = new ProjectSettingsView(project);
+            settingsView.BackRequested += BackToProjects;
+            settingsView.EditProjectRequested += ShowProjectForm;
+            settingsView.DeleteProjectRequested += DeleteProject;
+
+            PageHost.Content = settingsView;
+            PageHost.Visibility = Visibility.Visible;
+            DashboardScroll.Visibility = Visibility.Collapsed;
+        }
+
+        private void DeleteProject(ProjectItemViewModel project)
+        {
+            _projectsView.RemoveProject(project);
+            BackToProjects();
         }
     }
 }

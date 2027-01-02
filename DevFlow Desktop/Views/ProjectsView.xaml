@@ -220,9 +220,9 @@
                                             <TextBlock Text="&#xE70F;" FontFamily="{StaticResource IconFont}"
                                                       FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
                                         </Button>
-                                        <Button Style="{StaticResource IconButton}" ToolTip="More" Click="MoreActions_Click">
-                                            <TextBlock Text="&#xE712;" FontFamily="{StaticResource IconFont}"
-                                                      FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <Button Style="{StaticResource IconButton}" ToolTip="Project Settings" Click="ProjectSettings_Click">
+                                            <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}"
+                                                       FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
                                         </Button>
                                     </StackPanel>
                                 </Grid>
