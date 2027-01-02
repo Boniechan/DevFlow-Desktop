@@ -47,12 +47,31 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                    <Button Content="‹  Back to Projects" Style="{StaticResource LinkButton}"
-                            Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,18,0"/>
-                    <Button Content="Edit Project" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
-                    <Button Style="{StaticResource IconButton}" ToolTip="More actions">
+                    <Button Content="‹  Back to Projects"
+                            Style="{StaticResource LinkButton}"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Margin="0,8,18,0"
+                            Click="BackToProjects_Click"/>
+
+                    <Button Content="Edit Project"
+                            Style="{StaticResource PrimaryButton}"
+                            Margin="0,0,8,0"
+                            Click="EditProject_Click"/>
+
+                    <Button Style="{StaticResource IconButton}"
+                            ToolTip="More actions"
+                            Click="MoreActions_Click" Background="#FF060000">
                         <TextBlock Text="&#xE712;" FontFamily="{StaticResource IconFont}" FontSize="14"
                                    Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <Button.ContextMenu>
+                            <ContextMenu Background="White"
+                                         BorderBrush="{StaticResource CardBorderBrush}">
+                                <MenuItem Header="Copy Project ID"
+                                          Foreground="Black"
+                                          Background="White"
+                                          Click="CopyProjectId_Click"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
                     </Button>
                 </StackPanel>
             </Grid>

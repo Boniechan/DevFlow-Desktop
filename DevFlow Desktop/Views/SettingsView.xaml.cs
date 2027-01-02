@@ -24,5 +24,10 @@ namespace DevFlow_Desktop.Views
         {
             InitializeComponent();
         }
+
+        private void SaveSettings_Click(object sender, RoutedEventArgs e)
+        {
+            SaveStatusText.Text = "Settings saved.";
+        }
     }
 }
